@@ -1,7 +1,7 @@
 header:
   schema-version: 2.2.0
-  last-updated: '2026-08-31'
-  last-reviewed: '2026-08-31'
+  last-updated: '2026-12-22'
+  last-reviewed: '2026-12-22'
   url: https://raw.githubusercontent.com/gexiro-global/mailbridge-mcp/main/security-insights.yml
   comment: |
     This is a single-repository Security Insights file. It reports repository

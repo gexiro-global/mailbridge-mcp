@@ -1,7 +1,7 @@
 {
   "name": "@gexiro/mailbridge-mcp",
   "version": "2.2.1",
-  "description": "Self-hosted multi-mailbox ChatGPT App with read-only IMAP intelligence and opt-in Safe Send.",
+  "description": "Self-hosted ChatGPT App and MCP server for multi-mailbox read-only IMAP search, inspection, and opt-in policy-gated Safe Send.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Gexiro Global Enterprises Ltd.",
@@ -14,13 +14,20 @@
     "url": "https://github.com/gexiro-global/mailbridge-mcp/issues"
   },
   "keywords": [
-    "mcp",
-    "mcp-apps",
     "chatgpt",
+    "chatgpt-app",
+    "apps-sdk",
+    "openai",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
     "email",
     "imap",
-    "self-hosted",
+    "smtp",
+    "email-security",
+    "read-only",
     "safe-send",
+    "self-hosted",
     "security"
   ],
   "packageManager": "npm@11.17.0",

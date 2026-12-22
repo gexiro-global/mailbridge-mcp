@@ -6,10 +6,13 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white)](package.json)
 
-MailBridge is a self-hosted ChatGPT App and MCP server for working with multiple
-IMAP mailboxes from one conversation. It can search selectable folders, read
-messages without setting `\Seen`, inspect threads and attachments, and expose
-an optional, policy-gated Safe Send workflow.
+MailBridge is a self-hosted ChatGPT App and Model Context Protocol (MCP) server
+built to give ChatGPT inside the chat interface (rather than coding IDEs)
+safe, read-only access to multiple IMAP mailboxes from one conversation, when
+no self-hosted ChatGPT mail connector existed. It searches selectable folders,
+reads messages without setting `\Seen`, inspects threads and attachments,
+exposes an optional policy-gated Safe Send workflow, and works with any
+compatible MCP client.
 
 This repository contains the software, not a hosted MailBridge service. It
 contains no mailbox credentials, operator data, shared OAuth tenant or public
