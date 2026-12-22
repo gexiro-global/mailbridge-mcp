@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: MailBridge version
-      placeholder: v1.1.0
+      placeholder: v2.2.1
     validations:
       required: true
   - type: textarea
