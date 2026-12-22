@@ -15,15 +15,96 @@ function values(headers: Record<string, string | string[]>, name: string): strin
 }
 
 const MECHANISM_PATTERNS = {
-  spf: /spf\s*=\s*([a-z]+)/i,
-  dkim: /dkim\s*=\s*([a-z]+)/i,
-  dmarc: /dmarc\s*=\s*([a-z]+)/i,
+  spf: /^spf\s*=\s*([a-z]+)/i,
+  dkim: /^dkim\s*=\s*([a-z]+)/i,
+  dmarc: /^dmarc\s*=\s*([a-z]+)/i,
 } as const;
+
+export function stripRfc5322Comments(value: string): string {
+  let out = "";
+  let inQuotes = false;
+  let commentDepth = 0;
+
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (commentDepth > 0) {
+      if (ch === "\\") {
+        i++;
+      } else if (ch === "(") {
+        commentDepth++;
+      } else if (ch === ")") {
+        commentDepth--;
+        if (commentDepth === 0) out += " ";
+      }
+      continue;
+    }
+    if (inQuotes) {
+      out += ch;
+      if (ch === "\\") {
+        if (i + 1 < value.length) out += value[++i];
+      } else if (ch === "\"") {
+        inQuotes = false;
+      }
+      continue;
+    }
+    if (ch === "(") {
+      commentDepth = 1;
+      continue;
+    }
+    if (ch === "\"") {
+      inQuotes = true;
+      out += ch;
+      continue;
+    }
+    if (ch === "\\" && i + 1 < value.length) {
+      out += ch + value[++i];
+      continue;
+    }
+    out += ch;
+  }
+
+  return out;
+}
+
+function splitAuthResultClauses(value: string): string[] {
+  const clauses: string[] = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (inQuotes) {
+      current += ch;
+      if (ch === "\\" && i + 1 < value.length) {
+        current += value[++i];
+      } else if (ch === "\"") {
+        inQuotes = false;
+      }
+      continue;
+    }
+    if (ch === "\"") {
+      inQuotes = true;
+      current += ch;
+    } else if (ch === ";") {
+      clauses.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  clauses.push(current.trim());
+  return clauses;
+}
 
 function verdict(results: string[], mechanism: keyof typeof MECHANISM_PATTERNS): string | null {
   for (const line of results) {
-    const match = MECHANISM_PATTERNS[mechanism].exec(line);
-    if (match?.[1]) return match[1].toLowerCase();
+    const stripped = stripRfc5322Comments(line);
+    const clauses = splitAuthResultClauses(stripped).slice(1);
+    for (const clause of clauses) {
+      if (!clause) continue;
+      const match = MECHANISM_PATTERNS[mechanism].exec(clause);
+      if (match?.[1]) return match[1].toLowerCase();
+    }
   }
   return null;
 }
