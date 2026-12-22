@@ -58,8 +58,8 @@ audit view; it is not by itself a guarantee of physical deletion from every
 database, log or backup. Mail-provider copies, proxy/host logs, backups and data
 already sent to a connected MCP client follow those systems' separate retention
 policies. Deleting one mailbox removes its mailbox row, encrypted credential and
-dependent Safe Send records, while redacted audit metadata may remain. “Delete
-all application data” also removes that user's application audit and identity
+dependent Safe Send records, while redacted audit metadata may remain. "Delete
+all application data" also removes that user's application audit and identity
 records. Backups and downstream systems may require separate operator action.
 
 ## Credentials and security

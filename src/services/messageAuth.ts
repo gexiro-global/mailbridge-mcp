@@ -14,9 +14,15 @@ function values(headers: Record<string, string | string[]>, name: string): strin
   return Array.isArray(value) ? value.map(String) : [String(value)];
 }
 
-function verdict(results: string[], mechanism: string): string | null {
+const MECHANISM_PATTERNS = {
+  spf: /spf\s*=\s*([a-z]+)/i,
+  dkim: /dkim\s*=\s*([a-z]+)/i,
+  dmarc: /dmarc\s*=\s*([a-z]+)/i,
+} as const;
+
+function verdict(results: string[], mechanism: keyof typeof MECHANISM_PATTERNS): string | null {
   for (const line of results) {
-    const match = new RegExp(`${mechanism}\\s*=\\s*([a-z]+)`, "i").exec(line);
+    const match = MECHANISM_PATTERNS[mechanism].exec(line);
     if (match?.[1]) return match[1].toLowerCase();
   }
   return null;
