@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
-FROM node:24-bookworm-slim AS build
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY tsconfig.json ./
 COPY scripts/clean-dist.mjs ./scripts/clean-dist.mjs
 COPY scripts/provision-container-secrets.mjs ./scripts/provision-container-secrets.mjs
@@ -12,7 +12,7 @@ RUN npm run build \
     && npm cache clean --force
 RUN mkdir -p /app/runtime/data
 
-FROM cgr.dev/chainguard/node:latest@sha256:6cb70d6b2a324e491263949ea9f58938ed19031ef478e0bdb0b1810f96f8b400 AS runtime
+FROM cgr.dev/chainguard/node:latest@sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094 AS runtime
 ENV NODE_ENV=production \
     MAILBRIDGE_CONFIG=/app/config/mailboxes.production.yaml \
     MAILBRIDGE_SECRET_DIR=/run/secrets/mailbridge \

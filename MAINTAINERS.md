@@ -2,7 +2,7 @@
 
 ## Current core team
 
-- [@dzeusking-dev](https://github.com/dzeusking-dev) — primary maintainer and
+- [@dzeusking-dev](https://github.com/dzeusking-dev) - primary maintainer and
   repository administrator, affiliated with Gexiro Global Enterprises Ltd.
 
 The project currently has one core maintainer and truthfully reports a bus
