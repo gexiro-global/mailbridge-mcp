@@ -54,6 +54,9 @@ release produced after this workflow change. Verification instructions are in
 [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md).
 
 No standalone cosign key is maintained. Public GitHub attestations use
-short-lived Sigstore-backed identities through GitHub Actions. The project does
-not claim an OpenSSF Best Practices badge, an OSPS Baseline level, or a SLSA
-level until the corresponding assessment is complete and publicly verifiable.
+short-lived Sigstore-backed identities through GitHub Actions. OpenSSF Best
+Practices Passing status is publicly recorded at [project
+#18526](https://www.bestpractices.dev/projects/18526); this does not imply
+vulnerability-free software. The project does not claim an OSPS Baseline level
+or a SLSA level until the corresponding assessment is complete and publicly
+verifiable.
