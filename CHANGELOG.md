@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.1 — 2026-09-27
+## 2.2.1 - 2026-09-27
 
 - bounded thread search concurrency and used the special-use `\All` mailbox,
   plus distinct Drafts, Junk and Trash, for default searches when available;
@@ -8,7 +8,7 @@
 - preserved `In-Reply-To` and `References` when editing a reply draft;
 - added regression tests for both behaviors and updated the Safe Send widget URI.
 
-## 2.2.0 — 2026-09-27
+## 2.2.0 - 2026-09-27
 
 - added mailbox-scoped knowledge search, explicit partial-failure and truncation
   signals, bounded batch reads, raw MIME/authentication analysis and advisory
@@ -21,7 +21,7 @@
 - updated MCP, IMAP, MIME and SMTP dependencies; the locked production
   dependency audit reports zero vulnerabilities.
 
-## 2.1.0 — 2026-08-29
+## 2.1.0 - 2026-08-29
 
 - added bounded outgoing attachments to encrypted Safe Send drafts, including
   metadata-only MCP results, executable-extension blocking, per-file and
@@ -38,7 +38,7 @@
 - updated the English Apps SDK widget, synthetic acceptance flow, Docker
   defaults, configuration reference and release evidence for version 2.1.0.
 
-## 2.0.2 — 2026-08-26
+## 2.0.2 - 2026-08-26
 
 - hardened error logging so credential-bearing provider and transport failures
   are reduced to allowlisted metadata rather than serialized into application
@@ -49,7 +49,7 @@
   the product surface or changing the self-hosted deployment contract. See the
   [2.0.2 candidate verification](docs/RELEASE_VERIFICATION_2.0.2.md).
 
-## 2.0.1 — 2026-08-26
+## 2.0.1 - 2026-08-26
 
 - separated loopback development setup from an explicit, fail-closed production
   configuration and Docker Compose profile;
@@ -71,7 +71,7 @@
   SBOM and provenance gates. See the
   [2.0.1 candidate verification](docs/RELEASE_VERIFICATION_2.0.1.md).
 
-## 2.0.0 — 2026-08-26
+## 2.0.0 - 2026-08-26
 
 - replaced the synthetic-only reference runtime with real multi-mailbox IMAP;
 - added user-scoped encrypted SQLite credential storage and Apps SDK settings UI;
@@ -90,10 +90,10 @@
 This is a major release because the product changes from a reference demo to a
 self-hosted connector for real user-owned mailboxes.
 
-## 1.1.1 — 2026-08-25
+## 1.1.1 - 2026-08-25
 
 - corrected release checksum paths.
 
-## 1.1.0 — 2026-08-25
+## 1.1.0 - 2026-08-25
 
 - hardened the public synthetic reference app and release pipeline.

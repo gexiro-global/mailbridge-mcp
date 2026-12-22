@@ -24,37 +24,37 @@ It does **not** include:
 
 Use only claims supported by the current repository and release evidence:
 
-- “Self-hosted multi-mailbox email tools for ChatGPT and MCP clients.”
-- “Search selectable IMAP folders and inspect messages, threads and bounded
-  attachments from one conversation.”
-- “Read operations use IMAP `EXAMINE` and `BODY.PEEK` and are designed not to
-  mark messages as read.”
-- “Credentials are encrypted at rest in operator-controlled storage and are not
-  returned by the settings UI.”
-- “Safe Send is optional, disabled by default and protected by server-side
-  mailbox policy, rate limits and explicit-confirmation gates.”
-- “Includes synthetic demos that require no real mailbox or SMTP connection.”
-- “Apache-2.0 source code; deploy and operate it on infrastructure you control.”
+- "Self-hosted multi-mailbox email tools for ChatGPT and MCP clients."
+- "Search selectable IMAP folders and inspect messages, threads and bounded
+  attachments from one conversation."
+- "Read operations use IMAP `EXAMINE` and `BODY.PEEK` and are designed not to
+  mark messages as read."
+- "Credentials are encrypted at rest in operator-controlled storage and are not
+  returned by the settings UI."
+- "Safe Send is optional, disabled by default and protected by server-side
+  mailbox policy, rate limits and explicit-confirmation gates."
+- "Includes synthetic demos that require no real mailbox or SMTP connection."
+- "Apache-2.0 source code; deploy and operate it on infrastructure you control."
 
-Qualify security statements with “designed to”, “by default”, “when configured
-as documented” or a link to the exact verification artifact. Mention that email
+Qualify security statements with "designed to", "by default", "when configured
+as documented" or a link to the exact verification artifact. Mention that email
 content is sent to the connected MCP/model provider when a requested tool result
-requires it. Explain that “read-only” applies to mailbox messages and flags;
+requires it. Explain that "read-only" applies to mailbox messages and flags;
 user-initiated account settings still write encrypted connector configuration.
 
 ## Claims that must not be used
 
 Do not publish any of these without new, specific evidence and authorization:
 
-- “official ChatGPT app”, “OpenAI approved”, “available in the ChatGPT app
-  directory” or any partnership/endorsement claim;
-- “hosted”, “works out of the box everywhere”, “one click”, “zero setup” or
-  “access from any device” without describing the operator's HTTPS/OAuth
+- "official ChatGPT app", "OpenAI approved", "available in the ChatGPT app
+  directory" or any partnership/endorsement claim;
+- "hosted", "works out of the box everywhere", "one click", "zero setup" or
+  "access from any device" without describing the operator's HTTPS/OAuth
   deployment;
-- “supports Gmail/Outlook/every email provider” as a universal guarantee;
-- “end-to-end encrypted”, “zero knowledge”, “unhackable”, “100% secure”, “GDPR
-  compliant”, “enterprise certified” or “no data leaves your server”;
-- “free service” or “no cost”: the source is free under Apache-2.0, while
+- "supports Gmail/Outlook/every email provider" as a universal guarantee;
+- "end-to-end encrypted", "zero knowledge", "unhackable", "100% secure", "GDPR
+  compliant", "enterprise certified" or "no data leaves your server";
+- "free service" or "no cost": the source is free under Apache-2.0, while
   hosting, domains, identity services, ChatGPT and mailbox plans may cost money;
 - performance, uptime, user-count, adoption or provider-compatibility numbers
   that were not measured and published with a reproducible method;
@@ -93,8 +93,8 @@ every provider, reverse proxy, OAuth server or recipient policy.
 ## Website checklist
 
 - [ ] Link to the canonical GitHub repository, immutable release and LICENSE.
-- [ ] Label the product “self-hosted open-source software”.
-- [ ] Separate “Try the synthetic demo” from “Deploy with real mailboxes”.
+- [ ] Label the product "self-hosted open-source software".
+- [ ] Separate "Try the synthetic demo" from "Deploy with real mailboxes".
 - [ ] Show Node 24+, HTTPS/OAuth and operator-infrastructure requirements.
 - [ ] State that Safe Send is optional and disabled by default.
 - [ ] Link Privacy, Security, Support, Terms and deployment documentation.
@@ -109,8 +109,8 @@ every provider, reverse proxy, OAuth server or recipient policy.
 
 - [ ] Point the CTA to the exact public release or repository, not a private or
       staging URL.
-- [ ] Say “free and open-source code”, not “free hosted service”.
-- [ ] Include “self-hosted” in the first visible paragraph.
+- [ ] Say "free and open-source code", not "free hosted service".
+- [ ] Include "self-hosted" in the first visible paragraph.
 - [ ] Describe one reproducible workflow rather than a universal promise.
 - [ ] Link to synthetic setup and security documentation.
 - [ ] Avoid screenshots containing addresses, messages, hostnames, tokens,
@@ -123,7 +123,7 @@ every provider, reverse proxy, OAuth server or recipient policy.
 Safe example:
 
 > MailBridge is our Apache-2.0, self-hosted MCP connector for searching multiple
-> authorized IMAP mailboxes from ChatGPT. Start with the synthetic demo—no real
+> authorized IMAP mailboxes from ChatGPT. Start with the synthetic demo - no real
 > mailbox required. Optional Safe Send remains disabled by default. Source,
 > security model and deployment requirements: [canonical repository link].
 

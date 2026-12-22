@@ -62,7 +62,7 @@ after SMTP acceptance it can append only the exact accepted MIME bytes to the
 server-discovered special-use `\\Sent` folder, after a read-only Message-ID
 duplicate check and only for an explicit mailbox allowlist.
 
-“Read-only” describes operations on mailbox messages and flags. Adding,
+"Read-only" describes operations on mailbox messages and flags. Adding,
 replacing, disabling or deleting an account intentionally changes the user's
 connector configuration and requires the separate `mail.settings.write` scope.
 
@@ -117,9 +117,10 @@ an external OAuth 2.1 authorization server, an exact audience and subject
 allowlist, persistent private storage, mounted secrets and a reverse proxy.
 
 Do not reuse the local `mailboxes.yaml` development configuration. Follow the
-preflight and exact commands in [Deployment](docs/DEPLOYMENT.md). The production
-template intentionally contains invalid placeholders and must not be considered
-ready until the production doctor passes.
+preflight and exact commands in [Deployment](docs/DEPLOYMENT.md). Container
+builds use digest-pinned Node 24 and Chainguard Node LTS base images. The
+production template intentionally contains invalid placeholders and must not be
+considered ready until the production doctor passes.
 
 On the first production Compose start, the network-disabled one-shot
 `mailbridge-secret-init` service copies the host's `0700/0600` secret files into
